@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "target_account": "ColomboEA",
+  "draft_repository": "ColomboEA/cron-job-monitoring-cost-calculator",
+  "language": "en",
+  "captured_at": "2026-12-23T19:11:49+08:00",
+  "capture_method": "Public anonymous HTTP GET to clean official URLs; no login, no checkout, no network calls from cost_calc.py.",
+  "destination_placeholder": "<!--AFF:P016:uptimerobot-->",
+  "tracking_values_embedded": false,
+  "sources": [
+    {
+      "id": "uptimerobot-pricing",
+      "publisher": "UptimeRobot",
+      "url": "https://uptimerobot.com/pricing/",
+      "http_status": 200,
+      "content_sha256": "b0d9e61583e8e779d448e17f7632cb03d5dd67b0350ee8387a581a30cb18d5b3",
+      "bytes": 577030,
+      "retrieved_at": "2026-12-23T19:11:49+08:00",
+      "facts": [
+        "Free is €0/month with 50 monitors at a 5-minute interval and does not include heartbeat monitoring.",
+        "Solo includes heartbeat monitoring: Solo 10 is €10/month (€9 annual-equivalent); Solo 50 is €22/month (€19 annual-equivalent).",
+        "Team 100 is €41/month (€35 annual-equivalent); Scale 200 is €77/month (€65 annual-equivalent); Scale 500 is €179/month (€149 annual-equivalent).",
+        "Paid plans list 60-second, 30-second, and 15-second check intervals for Solo, Team, and Scale respectively.",
+        "Anonymous pricing served EUR-geo marketing amounts on the capture date; annual figures are per-month equivalents."
+      ],
+      "currency": "EUR"
+    },
+    {
+      "id": "uptimerobot-pricing-markdown",
+      "publisher": "UptimeRobot",
+      "url": "https://uptimerobot.com/pricing.md",
+      "http_status": 200,
+      "content_sha256": "b9656edbeb0b32aefb99cc264a23979b6404d9a8dec0fa67eea360884d727d2e",
+      "bytes": 13270,
+      "retrieved_at": "2026-12-23T19:11:49+08:00",
+      "role": "Machine-readable companion used to verify plan names, monitor tiers, interval bands, and heartbeat availability."
+    },
+    {
+      "id": "healthchecks-pricing",
+      "publisher": "Healthchecks.io",
+      "url": "https://healthchecks.io/pricing/",
+      "http_status": 200,
+      "content_sha256": "b6863134d09d97fb674d20414358ff299d92e0c3a52aba8bab94583472600139",
+      "bytes": 18121,
+      "retrieved_at": "2026-12-23T19:11:49+08:00",
+      "currency": "USD",
+      "facts": [
+        "Hobbyist is $0/month for 20 jobs with 100 log entries per job.",
+        "Business is $20/month for 100 jobs with 1,000 log entries per job; annual billing is $192/year, or $16/month equivalent.",
+        "Business Plus is $80/month for 1,000 jobs with 1,000 log entries per job; annual billing is $768/year, or $64/month equivalent.",
+        "A Supporter tier is listed at $5/month with the same 20-job allowance; the calculator therefore selects Hobbyist at that capacity."
+      ]
+    },
+    {
+      "id": "healthchecks-selfhost",
+      "publisher": "Healthchecks.io",
+      "url": "https://healthchecks.io/docs/self_hosted/",
+      "http_status": 200,
+      "content_sha256": "0bf21f68e60784cc8316084a3063ee4afa58c28195556daaa306c4e99990ae35",
+      "bytes": 17967,
+      "retrieved_at": "2026-12-23T19:11:49+08:00",
+      "facts": [
+        "Self-hosted Healthchecks is BSD 3-clause licensed and requires Python 3.12+, Django 6.0, and PostgreSQL or MySQL for the documented stack.",
+        "The server needs working SMTP credentials for login links and alerts."
+      ]
+    },
+    {
+      "id": "healthchecks-selfhost-docker",
+      "publisher": "Healthchecks.io",
+      "url": "https://healthchecks.io/docs/self_hosted_docker/",
+      "http_status": 200,
+      "content_sha256": "6b2da264b22f8b94705b40b81166c3e6084d471efded6f574d336ef2bdfd3d36",
+      "bytes": 19561,
+      "retrieved_at": "2026-12-23T19:11:49+08:00",
+      "facts": [
+        "The official Docker sample starts one database node and one web server node on the same host and does not handle TLS termination.",
+        "This model keeps compute, SMTP, backup, and operator time as explicit user inputs rather than treating software price as total cost."
+      ]
+    },
+    {
+      "id": "monitorio-pricing",
+      "publisher": "Monitor.io (formerly Cronitor)",
+      "url": "https://monitor.io/pricing",
+      "http_status": 200,
+      "content_sha256": "e56a98d9d4fa4e389435b776b61ec2a1d7648c44046415c0c4e425519794c822",
+      "bytes": 47547,
+      "retrieved_at": "2026-12-23T19:11:49+08:00",
+      "currency": "USD",
+      "facts": [
+        "Hacker is $0/month for five monitors.",
+        "Business is $2 per monitor per month and includes cron, heartbeat, website, and API monitoring.",
+        "Enterprise starts from $6,000/year with custom terms."
+      ]
+    },
+    {
+      "id": "digitalocean-droplet-pricing",
+      "publisher": "DigitalOcean",
+      "url": "https://www.digitalocean.com/pricing/droplets",
+      "http_status": 200,
+      "content_sha256": "de1082321b6bbb0ed9d9cde514765ebc963df53d550d5499679d313245c2ab53",
+      "bytes": 567280,
+      "retrieved_at": "2026-12-23T19:11:49+08:00",
+      "currency": "USD",
+      "facts": [
+        "Basic Droplet prices shown on the public page include $4/month for 512 MiB and $6/month for 1 GiB, 1 vCPU, 25 GiB SSD, and 1,000 GiB transfer.",
+        "The calculator uses $6 per node as an editable planning input, not as a capacity benchmark for a specific job count."
+      ]
+    }
+  ],
+  "model_inputs": {
+    "snapshot_date": "2026-12-23",
+    "days_per_month": 30,
+    "default_runs_per_day": 24,
+    "default_self_hosted_nodes": 2,
+    "default_node_monthly_usd": 6.0,
+    "default_operator_hours": {
+      "20_jobs": 1,
+      "100_jobs": 2,
+      "500_jobs": 4
+    },
+    "default_hourly_rate_usd": 60.0,
+    "default_fx_eur_usd": 1.1
+  },
+  "derived_values": [
+    {
+      "field": "scheduled_pings_per_month",
+      "formula": "jobs × runs_per_day × 30",
+      "values": {
+        "20_jobs": 14400,
+        "100_jobs": 72000,
+        "500_jobs": 360000
+      }
+    },
+    {
+      "field": "self_hosted_cost",
+      "formula": "nodes × node_monthly + smtp_monthly + ops_hours × hourly_rate"
+    },
+    {
+      "field": "uptimerobot_monthly_usd_equivalent",
+      "formula": "EUR_monthly × fx_eur_usd"
+    },
+    {
+      "field": "self_host_break_even_hours",
+      "formula": "(hosted_monthly_usd - self_hosted_infrastructure_usd) ÷ hourly_rate"
+    }
+  ],
+  "unknowns": [
+    {
+      "field": "country-specific checkout currency and tax",
+      "reason": "UptimeRobot anonymous pricing returned EUR-geo amounts; DigitalOcean and Healthchecks figures are USD list prices."
+    },
+    {
+      "field": "Monitor.io annual discount",
+      "reason": "The captured public pricing page lists the monthly rate but no annual amount."
+    },
+    {
+      "field": "real self-hosted capacity and operator hours",
+      "reason": "No benchmark was run; both values are explicit calculator inputs."
+    },
+    {
+      "field": "SMTP delivery fees and backup services",
+      "reason": "Depends on the selected provider and configuration; represented by editable monthly inputs."
+    },
+    {
+      "field": "per-ping billing",
+      "reason": "The captured hosted plans sell monitor quotas; scheduled ping volume is a workload number for planning."
+    }
+  ]
+}
